@@ -16,6 +16,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
 COPY logo.jpg ./logo.jpg
+COPY icon.svg ./icon.svg
 USER node
 EXPOSE 8787
 CMD ["node", "dist/src/server.js"]

@@ -329,6 +329,9 @@ export function createApp(options: AppOptions = {}) {
     next();
   });
 
+  app.get("/icon.svg", (_req, res) => {
+    res.type("image/svg+xml").set("Cache-Control", "public, max-age=86400").sendFile(path.join(projectRoot(), "icon.svg"));
+  });
   app.get("/logo.jpg", (_req, res) => {
     res.type("image/jpeg").sendFile(path.join(projectRoot(), "logo.jpg"));
   });
