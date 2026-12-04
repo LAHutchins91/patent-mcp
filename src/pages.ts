@@ -12,79 +12,156 @@ export function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+// Shared Ouroboros Apps design (matches ouroborosapps.com). DM Sans/Mono load from /_ouro/fonts when the host serves them, else system fonts.
+const SKIN = `@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/_ouro/fonts/dmsans-var.woff2) format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/_ouro/fonts/dmmono-400.woff2) format("woff2")}
+/* Ouroboros product-site skin, shared with ouroborosapps.com (2026-12-04) */
+:root{--bg:#050b07;--panel:#0d1711;--panel2:#12201a;--line:rgba(120,255,170,.13);--line2:rgba(120,255,170,.26);--text:#ecf5ef;--muted:#9db2a5;--dim:#6f857a;--g:#3ddc84;--g2:#16a35a;--lime:#d9ff9e;--glow:61,220,132;--ease:cubic-bezier(.2,.8,.2,1);--sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;min-height:100vh;font:16px/1.65 var(--sans);color:var(--text);background:radial-gradient(ellipse 70% 50% at 62% -12%,#17391f 0,transparent 62%),radial-gradient(ellipse 50% 40% at 0% 30%,#0b2415 0,transparent 70%),var(--bg);overflow-x:hidden}
+.o-aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.o-aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.33;animation:o-drift 26s ease-in-out infinite alternate}
+.o-aurora i:nth-child(1){width:540px;height:540px;left:-160px;top:-120px;background:#0f6b3a}
+.o-aurora i:nth-child(2){width:460px;height:460px;right:-140px;top:30%;background:#1d8f4c;animation-delay:-9s;opacity:.2}
+@keyframes o-drift{to{transform:translate(70px,50px) scale(1.12)}}
+[data-ouro-hidden]{display:none!important}
+[hidden]{display:none!important}
+a{color:#7ff0ad;text-decoration-color:rgba(127,240,173,.35);text-underline-offset:3px;transition:color .2s}
+a:hover{color:var(--lime)}
+::selection{background:rgba(61,220,132,.35)}
+/* header */
+.o-head{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:rgba(5,11,7,.72);border-bottom:1px solid var(--line)}
+.o-head .in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+.o-brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.o-brand img{width:34px;height:34px;border-radius:9px;filter:drop-shadow(0 4px 12px rgba(var(--glow),.35));transition:transform .4s var(--ease)}
+.o-brand:hover img{transform:rotate(-8deg) scale(1.06)}
+.o-brand small{font:400 11px var(--mono);color:var(--dim);margin-left:2px}
+.o-nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.o-nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:7px 11px;border-radius:9px;transition:background .2s,color .2s}
+.o-nav a:hover{color:var(--text);background:rgba(120,255,170,.07)}
+.o-nav a.o-cta{color:#04210f;background:linear-gradient(180deg,#6ff3a6,#3ddc84);font-weight:650;margin-left:6px;box-shadow:0 6px 22px -8px rgba(var(--glow),.7)}
+.o-nav a.o-cta:hover{transform:translateY(-1px);color:#04210f}
+@media(max-width:760px){.o-nav a:not(.o-cta){display:none}.o-head .in{padding:10px 16px}.o-brand small{display:none}}
+/* layout */
+main,.shell{display:block;max-width:1060px;margin:0 auto!important;padding:40px 24px 24px!important;background:none;border:0}
+main main{padding:0!important}
+main>section,main>article,.shell>section{margin:26px 0}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.12;color:#f4fbf6}
+h1{font-size:clamp(36px,5.4vw,62px);font-weight:700;margin:.15em 0 .35em;background:linear-gradient(180deg,#fff 30%,#b9f5cf);-webkit-background-clip:text;background-clip:text;color:transparent;animation:o-rise .8s var(--ease) both}
+h2{font-size:clamp(24px,3vw,32px);font-weight:650;margin:1.6em 0 .55em}
+h3{font-size:19px;font-weight:650;margin:1.2em 0 .45em}
+p,li{color:#c4d5ca}
+strong,b{color:#eefaf2}
+.eyebrow,.kicker{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--g);margin:0 0 6px;animation:o-rise .7s var(--ease) both}
+.lede,#heroDescription,.sectionLead{font-size:clamp(17px,1.6vw,19px);color:#b4c8bb;max-width:68ch;animation:o-rise .9s .08s var(--ease) both}
+.muted,.note,small{color:var(--muted)}
+@keyframes o-rise{from{opacity:0;transform:translateY(14px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center;padding:20px 0}
+.hero img,.logo-card img,img.logo{max-width:100%;height:auto}
+.logo-card,img.logo{justify-self:center}
+.o-heroicon,img[data-hero]{width:min(260px,70%);aspect-ratio:1;display:block;margin:auto;filter:drop-shadow(0 30px 60px rgba(var(--glow),.35));animation:o-float 7s ease-in-out infinite}
+@keyframes o-float{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:18px}.hero>.logo-card,.hero>img{order:-1}.o-heroicon,img[data-hero]{width:150px}}
+/* cards & panels */
+.card,section.card,article,.price-card,.plan,.warn,.notice,.account,.entry,details,main>section:not(.hero):not(.plain){background:linear-gradient(180deg,rgba(18,32,26,.78),rgba(10,20,15,.78));border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 50px -30px rgba(0,0,0,.8);transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.card:hover,.price-card:hover,article:hover{border-color:var(--line2);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 26px 60px -28px rgba(var(--glow),.28)}
+.card .card,section .card,article article{box-shadow:none}
+.warn{border-color:rgba(255,200,120,.3);background:linear-gradient(180deg,rgba(40,30,14,.6),rgba(20,16,10,.6))}
+.error{color:#ff9a9a}.ok{color:var(--g)}
+.grid,.price-grid,.accountGrid,.workspaceGrid,.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.grid>*,.price-grid>*{min-width:0}
+.actions,.ctas,.row,.miniRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.amount{font-size:40px;font-weight:700;letter-spacing:-.03em;color:#fff}
+.tag,.pill,.badge,#servicePill{display:inline-block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lime);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;background:rgba(61,220,132,.08)}
+/* buttons */
+button,.btn,a.btn{font:600 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px solid var(--line2);background:rgba(120,255,170,.06);color:var(--text);text-decoration:none;margin:6px 8px 6px 0;transition:transform .2s var(--ease),box-shadow .3s,background .2s,border-color .2s}
+button:hover,.btn:hover{transform:translateY(-2px);border-color:rgba(120,255,170,.45);color:var(--text)}
+button:active,.btn:active{transform:translateY(0) scale(.98)}
+.btn.primary,button.primary,button.checkout,button[type=submit],.primary:not(.btn.secondary){color:#04210f;background:linear-gradient(180deg,#77f5ad,#3ddc84);border-color:transparent;box-shadow:0 10px 28px -12px rgba(var(--glow),.85)}
+.btn.primary:hover,button.checkout:hover,button[type=submit]:hover{color:#04210f;box-shadow:0 14px 34px -10px rgba(var(--glow),.95)}
+.secondary,.btn.secondary,button.secondary,.primary-outline{background:rgba(120,255,170,.05);color:var(--text);border:1px solid var(--line2);box-shadow:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+/* forms */
+label{display:block;margin:12px 0 6px;color:#cfe0d5;font-size:14px;font-weight:500}
+input,textarea,select{width:100%;font:15px var(--sans);color:var(--text);background:rgba(3,8,5,.7);border:1px solid var(--line2);border-radius:10px;padding:11px 12px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(var(--glow),.14);outline:none}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--g)}
+textarea{min-height:110px}
+/* code, tables */
+code{font:13.5px var(--mono);background:rgba(61,220,132,.09);border:1px solid var(--line);border-radius:7px;padding:2px 6px;color:#d6ffe4;overflow-wrap:anywhere}
+pre{font:13px/1.55 var(--mono);background:#030806;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;border:0;padding:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--g);font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+summary{cursor:pointer;font-weight:600;color:#eefaf2}
+ul,ol{padding-left:1.3em}
+li{margin:.3em 0}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+img{max-width:100%}
+.saashub-badge img{height:auto}
+/* footer */
+.o-foot{margin-top:56px;border-top:1px solid var(--line);background:rgba(3,8,5,.55)}
+.o-foot .in{max-width:1180px;margin:0 auto;padding:26px 24px 34px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.o-foot .o-by{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-right:auto}
+.o-foot .o-by img{width:26px;height:26px;border-radius:7px}
+.o-foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.o-foot nav a{color:var(--muted);text-decoration:none;font-size:13.5px}
+.o-foot nav a:hover{color:var(--text)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+main>section:first-of-type,.shell>section:first-of-type,main>.hero{background:none!important;border:0!important;box-shadow:none!important;padding:8px 0!important}
+body{display:flex;flex-direction:column}
+body>main,body>.shell{flex:1 0 auto;width:100%}
+.lockup{display:flex;align-items:center;gap:12px;font-weight:650}.lockup img{width:48px;height:48px;border-radius:12px}.lockup em{font:400 12px var(--mono);color:var(--dim);font-style:normal;margin-left:6px}
+.cinema{display:none!important}
+main:not(:has(.hero,form,.grid,.price-grid)){max-width:900px}
+.o-foot{display:block!important;max-width:none!important;width:100%!important;margin:56px 0 0!important;padding:0!important;align-self:stretch}
+.o-head{display:block!important;max-width:none!important;width:100%!important;position:sticky!important;top:0!important;margin:0!important;padding:0!important;align-self:stretch}
+.o-head nav,.o-foot nav{position:static!important;width:auto!important;max-width:none!important}
+
+.logo-card{background:none;border:0;padding:0}
+.warn{margin:26px 0}
+.actions button:not(.primary),form.stack button:not(.primary),.card form button:not(.primary){color:var(--text);background:rgba(120,255,170,.05);border:1px solid var(--line2);box-shadow:none}
+.notice{border-color:rgba(61,220,132,.45)}
+@media(min-width:821px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
+
 function layout(title: string, body: string): string {
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050605">
+  <meta name="theme-color" content="#050b07">
   <title>${escapeHtml(title)}</title>
-  <link rel="icon" href="/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.jpg">
-  <style>
-    :root { color-scheme: dark; --bg:#050605; --panel:#101612; --line:#234232; --text:#f3fff6; --muted:#b7cfc0; --green:#3dff8a; --deep:#0d3d22; }
-    * { box-sizing: border-box; }
-    body { margin:0; background:radial-gradient(circle at 50% -10%, #123222 0, transparent 36%), var(--bg); color:var(--text); font:18px/1.55 Georgia, "Iowan Old Style", Palatino, serif; }
-    a { color:var(--green); }
-    header, main, footer { width:min(1040px, calc(100% - 32px)); margin:0 auto; }
-    header { display:flex; justify-content:space-between; align-items:center; padding:22px 0; }
-    .brand { display:flex; gap:12px; align-items:center; color:inherit; text-decoration:none; font-weight:700; letter-spacing:.04em; }
-    .brand img { width:42px; height:42px; border-radius:50%; object-fit:cover; }
-    nav { display:flex; gap:16px; align-items:center; }
-    nav a { color:var(--muted); text-decoration:none; }
-    h1, h2, h3 { font-weight:600; letter-spacing:-.03em; line-height:1.1; }
-    h1 { font-size:clamp(42px, 7vw, 76px); margin:8px 0 12px; }
-    h2 { font-size:clamp(28px, 4vw, 40px); margin:0 0 8px; }
-    .hero { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(240px,.7fr); gap:36px; align-items:center; padding:12px 0 28px; }
-    .logo-card { background:#000; border:1px solid var(--line); border-radius:28px; padding:18px; }
-    .logo-card img { width:100%; height:auto; display:block; }
-    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.16em; font:600 12px/1.4 ui-sans-serif, system-ui, sans-serif; }
-    .lede, .muted { color:var(--muted); }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .card, .notice, .warn { background:linear-gradient(180deg,#14211a,#0d1410); border:1px solid var(--line); border-radius:18px; padding:18px 18px 16px; }
-    .card h3 { margin:0 0 6px; font-size:22px; }
-    .card p, li { color:var(--muted); }
-    section { margin:42px 0; }
-    .actions, form.stack { display:flex; flex-wrap:wrap; gap:10px; }
-    button, .button { appearance:none; border:1px solid #2f8a55; background:#143222; color:var(--text); border-radius:999px; padding:12px 16px; font:600 15px/1 ui-sans-serif, system-ui, sans-serif; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
-    button.primary, .button.primary { background:var(--green); color:#06210f; border-color:transparent; }
-    input, select { width:100%; padding:12px; border-radius:12px; border:1px solid var(--line); background:#070b09; color:inherit; font:inherit; }
-    label { display:block; margin:12px 0; font:15px/1.4 ui-sans-serif, system-ui, sans-serif; color:var(--muted); }
-    pre { overflow:auto; background:#070b09; border-radius:12px; padding:14px; color:#d7ffe6; font:13px/1.45 ui-monospace, monospace; }
-    .warn { border-color:#6d5a22; }
-    .notice { border-color:#2f8a55; }
-    footer { padding:28px 0 48px; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font:14px/1.5 ui-sans-serif, system-ui, sans-serif; }
-    ul { padding-left:18px; }
-    @media (max-width: 800px) {
-      .hero, .grid { grid-template-columns:1fr; }
-      nav { gap:10px; }
-    }
-  </style>
+  <style>${SKIN}</style>
 </head>
 <body>
+<div class="o-aurora" aria-hidden="true"><i></i><i></i></div>
 ${body}
 </body>
 </html>`;
 }
 
 function shell(origin: string, main: string): string {
-  return layout(PRODUCT_NAME, `<header>
-    <a class="brand" href="/"><img src="/logo.jpg" alt=""> ${escapeHtml(PRODUCT_NAME)}</a>
-    <nav>
+  return layout(PRODUCT_NAME, `<header class="o-head"><div class="in">
+    <a class="o-brand" href="/"><img src="/icon.svg" alt="" width="34" height="34">Patent <small>by Ouroboros</small></a>
+    <nav class="o-nav" aria-label="Main">
       <a href="/connect">Connect</a>
       <a href="/#plans">Trial</a>
-      <a href="/privacy">Privacy</a>
       <a href="/support">Support</a>
-      <a href="/health">Health</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="https://ouroborosapps.com">Ouroboros Apps ↗</a>
+      <a class="o-cta" href="/connect">Connect</a>
     </nav>
-  </header>
+  </div></header>
   <main>${main}</main>
-  <footer>
-    <span>${escapeHtml(PRODUCT_NAME)}. Public patent records for inventors, founders, and counsel.</span>
-    <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/support">Support</a></span>
-    <span>MCP <a href="${escapeHtml(origin)}/mcp">${escapeHtml(origin)}/mcp</a></span>
-  </footer>`);
+  <footer class="o-foot"><div class="in">
+    <span class="o-by"><img src="/icon.svg" alt="" width="26" height="26">${escapeHtml(PRODUCT_NAME)} · © 2026 Ouroboros Apps LLC</span>
+    <nav aria-label="Footer"><a href="/connect">Connect</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="/health">Health</a><a href="${escapeHtml(origin)}/mcp">MCP endpoint</a><a href="https://ouroborosapps.com">ouroborosapps.com</a></nav>
+  </div></footer>`);
 }
 
 function accountBlock(user: UserRecord | undefined, now: Date, comped = false): string {
@@ -165,7 +242,7 @@ export function homePage(options: { origin: string; user?: UserRecord; notice?: 
         <p class="lede">Search US patents from the USPTO Open Data Portal in ChatGPT, Claude, Gemini, Grok, Cursor, or any Streamable HTTP assistant. Built for inventors, startup founders, patent agents and attorneys, and engineers who need to know whether an idea is already in the public record.</p>
         ${banner}
       </div>
-      <div class="logo-card"><img src="/logo.jpg" alt="Green ouroboros around a white lightbulb, with the word Patent"></div>
+      <div class="logo-card"><img class="o-heroicon" src="/icon.svg" width="260" height="260" alt="Patent app icon: a light bulb on an Ouroboros-green tile"></div>
     </section>
     <section class="warn"><strong>Not legal advice.</strong> ${escapeHtml(DISCLAIMER)}</section>
     <section>

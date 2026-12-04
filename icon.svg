@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">Patent by Ouroboros</title>
+  <desc>A light bulb on an Ouroboros-green tile.</desc>
+  <defs>
+    <clipPath id="sq"><path d="M512.00,256.00L511.78,342.00L511.12,369.38L510.02,389.15L508.47,405.09L506.48,418.58L504.02,430.33L501.09,440.72L497.69,450.01L493.78,458.37L489.36,465.90L484.40,472.71L478.86,478.86L472.71,484.40L465.90,489.36L458.37,493.78L450.01,497.69L440.72,501.09L430.33,504.02L418.58,506.48L405.09,508.47L389.15,510.02L369.38,511.12L342.00,511.78L256.00,512.00L170.00,511.78L142.62,511.12L122.85,510.02L106.91,508.47L93.42,506.48L81.67,504.02L71.28,501.09L61.99,497.69L53.63,493.78L46.10,489.36L39.29,484.40L33.14,478.86L27.60,472.71L22.64,465.90L18.22,458.37L14.31,450.01L10.91,440.72L7.98,430.33L5.52,418.58L3.53,405.09L1.98,389.15L0.88,369.38L0.22,342.00L0.00,256.00L0.22,170.00L0.88,142.62L1.98,122.85L3.53,106.91L5.52,93.42L7.98,81.67L10.91,71.28L14.31,61.99L18.22,53.63L22.64,46.10L27.60,39.29L33.14,33.14L39.29,27.60L46.10,22.64L53.63,18.22L61.99,14.31L71.28,10.91L81.67,7.98L93.42,5.52L106.91,3.53L122.85,1.98L142.62,0.88L170.00,0.22L256.00,0.00L342.00,0.22L369.38,0.88L389.15,1.98L405.09,3.53L418.58,5.52L430.33,7.98L440.72,10.91L450.01,14.31L458.37,18.22L465.90,22.64L472.71,27.60L478.86,33.14L484.40,39.29L489.36,46.10L493.78,53.63L497.69,61.99L501.09,71.28L504.02,81.67L506.48,93.42L508.47,106.91L510.02,122.85L511.12,142.62L511.78,170.00Z"/></clipPath>
+    <linearGradient id="bg" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#4ff08a"/><stop offset="0.55" stop-color="#16a35a"/><stop offset="1" stop-color="#075c34"/></linearGradient>
+    <radialGradient id="hl" cx="0.22" cy="0.08" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.42"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gw" cx="0.82" cy="0.98" r="0.7"><stop offset="0" stop-color="#d9ff9e" stop-opacity="0.7"/><stop offset="1" stop-color="#d9ff9e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.04"/><stop offset="1" stop-color="#032e1d" stop-opacity="0.55"/></linearGradient>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaffd0"/><stop offset="1" stop-color="#8be8b0"/></linearGradient>
+    <linearGradient id="gf" gradientUnits="userSpaceOnUse" x1="110" y1="90" x2="400" y2="430"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.84"/></linearGradient>
+    <filter id="ds" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#00000066"/></filter>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#gw)"/>
+    <rect width="512" height="512" fill="url(#hl)"/>
+    <path d="M0 0H512V232Q256 316 0 232Z" fill="url(#gloss)"/>
+    <g opacity=".30">
+    <path d="M384.1 92.1A208 208 0 1 1 178.1 63.1" fill="none" stroke="url(#rg)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M384.1 92.1A208 208 0 1 1 178.1 63.1" fill="none" stroke="#043d2a" stroke-opacity=".28" stroke-width="20" stroke-dasharray="1.4 12" />
+    <g transform="translate(384.1 92.1) rotate(38.0)"><path d="M-26 -17 C-6 -27 26 -22 36 0 C26 22 -6 27 -26 17 Z" fill="url(#rg)"/><circle cx="12" cy="-7" r="4.2" fill="#043d2a"/></g>
+    </g>
+  </g>
+  <g filter="url(#ds)"><path d="M256 128C198 128 160 170 160 222C160 256 176 282 196 302C206 312 210 322 210 336V342H302V336C302 322 306 312 316 302C336 282 352 256 352 222C352 170 314 128 256 128Z" stroke="url(#gf)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M218 382H294M234 412H278" stroke="url(#gf)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M228 226L256 258L284 226" stroke="url(#gf)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  <path d="M512.00,256.00L511.78,342.00L511.12,369.38L510.02,389.15L508.47,405.09L506.48,418.58L504.02,430.33L501.09,440.72L497.69,450.01L493.78,458.37L489.36,465.90L484.40,472.71L478.86,478.86L472.71,484.40L465.90,489.36L458.37,493.78L450.01,497.69L440.72,501.09L430.33,504.02L418.58,506.48L405.09,508.47L389.15,510.02L369.38,511.12L342.00,511.78L256.00,512.00L170.00,511.78L142.62,511.12L122.85,510.02L106.91,508.47L93.42,506.48L81.67,504.02L71.28,501.09L61.99,497.69L53.63,493.78L46.10,489.36L39.29,484.40L33.14,478.86L27.60,472.71L22.64,465.90L18.22,458.37L14.31,450.01L10.91,440.72L7.98,430.33L5.52,418.58L3.53,405.09L1.98,389.15L0.88,369.38L0.22,342.00L0.00,256.00L0.22,170.00L0.88,142.62L1.98,122.85L3.53,106.91L5.52,93.42L7.98,81.67L10.91,71.28L14.31,61.99L18.22,53.63L22.64,46.10L27.60,39.29L33.14,33.14L39.29,27.60L46.10,22.64L53.63,18.22L61.99,14.31L71.28,10.91L81.67,7.98L93.42,5.52L106.91,3.53L122.85,1.98L142.62,0.88L170.00,0.22L256.00,0.00L342.00,0.22L369.38,0.88L389.15,1.98L405.09,3.53L418.58,5.52L430.33,7.98L440.72,10.91L450.01,14.31L458.37,18.22L465.90,22.64L472.71,27.60L478.86,33.14L484.40,39.29L489.36,46.10L493.78,53.63L497.69,61.99L501.09,71.28L504.02,81.67L506.48,93.42L508.47,106.91L510.02,122.85L511.12,142.62L511.78,170.00Z" fill="none" stroke="url(#rim)" stroke-width="4" transform="translate(2 2) scale(0.9922)"/>
+</svg>
