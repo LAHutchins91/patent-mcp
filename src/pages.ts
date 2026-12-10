@@ -55,6 +55,7 @@ strong,b{color:#eefaf2}
 .eyebrow,.kicker{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--g);margin:0 0 6px;animation:o-rise .7s var(--ease) both}
 .lede,#heroDescription,.sectionLead{font-size:clamp(17px,1.6vw,19px);color:#b4c8bb;max-width:68ch;animation:o-rise .9s .08s var(--ease) both}
 .muted,.note,small{color:var(--muted)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:10px 0 18px}.price strong{font-size:clamp(34px,6vw,46px);line-height:1;color:var(--text,#fff);font-weight:700}.price span{color:var(--muted);font-size:15px}.price em{color:var(--muted);font-style:italic;margin:0 6px}
 @keyframes o-rise{from{opacity:0;transform:translateY(14px)}}
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center;padding:20px 0}
 .hero img,.logo-card img,img.logo{max-width:100%;height:auto}
@@ -257,7 +258,8 @@ export function homePage(options: { origin: string; user?: UserRecord; notice?: 
     <section id="plans">
       <p class="eyebrow">Access</p>
       <h2>14 days, then Pro.</h2>
-      <p class="muted">A new account can search during the trial. After that, Pro continues through Stripe Checkout. The amount is shown by Stripe, not here.</p>
+      <p class="muted">A new account can search during the trial. After that, Pro continues through Stripe Checkout.</p>
+      <p class="price"><strong>$7.99</strong><span>/month</span><em>or</em><strong>$79.99</strong><span>/year</span></p>
       ${accountBlock(options.user, now, options.comped)}
     </section>
     <section>
