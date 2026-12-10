@@ -190,7 +190,8 @@ describe("Streamable HTTP tools", () => {
     expect(html).toContain("United States patent records from the USPTO Open Data Portal");
     expect(html).not.toMatch(/EPO/);
     expect(html).toContain("Not legal advice");
-    expect(html).not.toMatch(/\$\s?\d/);
+    expect(html).toContain("$7.99");
+    expect(html).toContain("$79.99");
   });
 
   it("blocks tool calls after the trial ends", async () => {
